@@ -155,3 +155,19 @@ test('thème sombre choisi dans les Réglages', async ({ page }) => {
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
+
+test('page d’accueil : l’onglet Mois choisi dans les Réglages s’ouvre au démarrage', async ({ page }) => {
+  await configure(page);
+  await page.goto('/');
+  await expect(page.locator('nav.tabs a.active')).toHaveText(/Ajouter/);
+
+  await page.goto('/#/settings');
+  await page.locator('.segmented label', { hasText: 'Mois' }).click();
+  await page.goto('/');
+  await expect(page.locator('nav.tabs a.active')).toHaveText(/Mois/);
+  await expect(page.locator('.summary')).toBeVisible();
+
+  // Un lien direct (ex. notification) garde la priorité.
+  await page.goto('/#/add');
+  await expect(page.locator('nav.tabs a.active')).toHaveText(/Ajouter/);
+});

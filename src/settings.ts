@@ -59,6 +59,18 @@ export function applyTheme(): void {
   else document.documentElement.dataset.theme = t;
 }
 
+/** Onglet affiché à l'ouverture de l'appli (quand l'adresse ne précise pas de page). */
+export type StartPage = 'add' | 'month';
+const START_KEY = 'remb.start';
+
+export function getStartPage(): StartPage {
+  return safeGet(START_KEY) === 'month' ? 'month' : 'add';
+}
+
+export function setStartPage(p: StartPage): void {
+  safeSet(START_KEY, p);
+}
+
 /** Petit cache JSON (dernière liste du mois, catégories) pour l'affichage hors ligne. */
 export function cacheGet<T>(key: string): T | null {
   try {

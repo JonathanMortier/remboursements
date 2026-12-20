@@ -6,12 +6,15 @@ import { flush, pending } from '../queue';
 import {
   exportConfigCode,
   getSettings,
+  getStartPage,
   getTheme,
   importConfigCode,
   installLink,
   isValidScriptUrl,
   saveSettings,
+  setStartPage,
   setTheme,
+  type StartPage,
   type Theme,
 } from '../settings';
 
@@ -59,7 +62,7 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
       const r = await flush();
       refreshSubscription().catch(() => {}); // prénom éventuellement modifié
       toast('Connexion OK' + (r.sent ? ` · ${r.sent} dépense(s) envoyée(s)` : ''));
-      location.hash = '#/add';
+      location.hash = '#/' + getStartPage();
     } catch (err) {
       toast('Enregistré, mais connexion impossible : ' + (err as Error).message, 'error');
     }
@@ -254,6 +257,29 @@ function themeSection(): HTMLElement {
       ),
     ),
     h('p', { class: 'hint' }, 'Auto suit le réglage clair / sombre du téléphone.'),
+    h('h2', { id: 'start-label' }, 'Page d’accueil'),
+    startPageChoice(),
+    h('p', { class: 'hint' }, 'Onglet affiché quand on ouvre l’appli.'),
+  );
+}
+
+function startPageChoice(): HTMLElement {
+  const current = getStartPage();
+  const options: [StartPage, 'plus' | 'euro', string][] = [
+    ['add', 'plus', 'Ajouter'],
+    ['month', 'euro', 'Mois'],
+  ];
+  return h(
+    'div',
+    { class: 'segmented two', role: 'radiogroup', 'aria-labelledby': 'start-label' },
+    options.map(([value, ic, label]) =>
+      h(
+        'label',
+        null,
+        h('input', { type: 'radio', name: 'start', value, checked: value === current, onchange: () => setStartPage(value) }),
+        h('span', null, icon(ic, 18), label),
+      ),
+    ),
   );
 }
 

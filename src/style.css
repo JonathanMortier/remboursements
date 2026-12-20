@@ -107,6 +107,7 @@ a { color: var(--accent); }
 
 /* Sélecteur segmenté (thème) */
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--field-border); border-radius: 10px; overflow: hidden; }
+.segmented.two { grid-template-columns: repeat(2, 1fr); }
 .segmented label { margin: 0 !important; position: relative; }
 .segmented label + label { border-left: 1px solid var(--field-border); }
 .segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }

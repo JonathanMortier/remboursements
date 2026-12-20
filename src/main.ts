@@ -2,7 +2,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { currentMonth, h, toast } from './dom';
 import { flush, onQueueChange, pending } from './queue';
 import { icon } from './icons';
-import { applyScriptParam, applyTheme, isConfigured } from './settings';
+import { applyScriptParam, applyTheme, getStartPage, isConfigured } from './settings';
 import { renderForm } from './views/form';
 import { renderMonth } from './views/month';
 import { renderSettings } from './views/settings';
@@ -29,7 +29,9 @@ async function updateBadge() {
 }
 
 function route() {
-  const [, page = 'add', arg] = location.hash.split('/');
+  // Sans page dans l'adresse (ouverture de l'appli), on affiche l'onglet choisi dans les Réglages.
+  const [, hashPage, arg] = location.hash.split('/');
+  const page = hashPage || getStartPage();
   if (!isConfigured() && page !== 'settings') {
     location.hash = '#/settings';
     return;
